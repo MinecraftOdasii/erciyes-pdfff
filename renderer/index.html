@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Erciyes PDF</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="topbar">
+  <div class="brand" title="Erciyes PDF"><img src="logo.png" alt="Erciyes PDF"></div>
+  <button id="btnSidebar" class="btn ico" aria-label="Sayfa önizlemeleri">
+    <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg>
+  </button>
+  <div class="pg"><input id="pageInput" type="number" min="1" value="1" inputmode="numeric"><span id="pageTotal">/ 0</span></div>
+  <div id="fileName"></div>
+  <button id="btnZoom" class="btn zoombtn"><span id="zoomLabel">100%</span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+  <button id="btnSearch" class="btn ico" aria-label="Ara">
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg>
+  </button>
+  <button id="btnEdit" class="btn edit">
+    <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+    <span>Düzenleme modu</span>
+  </button>
+  <button id="btnSettings" class="btn ico" aria-label="Ayarlar">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+  </button>
+  <button id="btnMenu" class="btn ico" aria-label="Menü">
+    <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+</header>
+
+<div id="searchbar" class="subbar" hidden>
+  <input id="searchInput" type="search" placeholder="PDF içinde ara…" autocomplete="off">
+  <button id="searchGo" class="btn primary">Ara</button>
+  <span id="searchCount"></span>
+  <button id="searchPrev" class="btn ico" aria-label="Önceki sonuç">▲</button>
+  <button id="searchNext" class="btn ico" aria-label="Sonraki sonuç">▼</button>
+  <div class="spacer"></div>
+  <button id="searchClose" class="btn ico" aria-label="Kapat">✕</button>
+</div>
+
+<main id="main">
+  <div id="stage"><div id="viewer"><div id="pages"></div></div><div id="boardWrap"><div class="page board" data-i="b"><div class="ann"></div></div></div></div>
+  <aside id="thumbs"></aside>
+  <div id="welcome">
+    <img src="logo.png" alt="Erciyes PDF">
+    <h1>Erciyes PDF</h1>
+    <p>Bir PDF dosyası açın ya da buraya sürükleyip bırakın.</p>
+    <button id="btnOpen2" class="btn primary big">PDF aç</button>
+  </div>
+</main>
+<div id="penFab" title="Erciyes Kalem"><img src="mark.png" alt="Erciyes Kalem"></div>
+<div id="penPanel" hidden>
+  <div class="phead"><b>Erciyes Kalem</b><img src="mark.png" alt=""></div>
+  <div class="pbody">
+    <div class="sec sec-tools"><div class="tgrid">
+      <button class="pbtn tool" data-tool="pen"><i class="chip"><svg viewBox="0 0 48 48"><g transform="rotate(45 24 24)"><rect x="19" y="3" width="10" height="29" rx="2" fill="#1b4a9c"/><rect x="19" y="3" width="10" height="7" rx="2" fill="#0aa6c8"/><path d="M19 32h10l-5 12z" fill="#f4d9b0"/><path d="M22.2 39.5h3.6L24 44z" fill="#2e3436"/></g></svg></i><span>Kalem</span></button>
+      <button class="pbtn tool" data-tool="eraser"><i class="chip"><svg viewBox="0 0 48 48"><g transform="rotate(-35 24 24)"><rect x="6" y="15" width="36" height="19" rx="4" fill="#ff8fa3" stroke="#2e3436" stroke-width="2"/><path d="M10 15h10v19H10a4 4 0 0 1-4-4V19a4 4 0 0 1 4-4z" fill="#1b4a9c" stroke="#2e3436" stroke-width="2" stroke-linejoin="round"/></g></svg></i><span>Silgi</span></button>
+      <button class="pbtn tool active" data-tool="pan"><i class="chip"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="20" y="12" width="8" height="22" rx="4" fill="#ffd9b3" stroke="#2e3436" stroke-width="2"/><rect x="13" y="26" width="24" height="16" rx="7" fill="#ffd9b3" stroke="#2e3436" stroke-width="2"/><path d="M17 8a10 10 0 0 1 14 0" stroke="#0aa6c8" stroke-width="3"/><path d="M12 4a16 16 0 0 1 24 0" stroke="#0aa6c8" stroke-width="3" opacity=".55"/></svg></i><span>Fare</span></button>
+      <button class="pbtn " id="btnClearPage"><i class="chip"><svg viewBox="0 0 48 48"><path d="M12 15h24l-2 27H14z" fill="#ef4444"/><rect x="9" y="10" width="30" height="5" rx="2.5" fill="#b91c1c"/><rect x="19" y="5" width="10" height="6" rx="2" fill="#b91c1c"/><path d="M19 21v15M24 21v15M29 21v15" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></i><span>Temizle</span></button>
+      <button class="pbtn tool" data-tool="hl"><i class="chip"><svg viewBox="0 0 48 48"><g transform="rotate(40 24 22)"><rect x="17" y="4" width="14" height="24" rx="3" fill="#ffeb3b" stroke="#2e3436" stroke-width="2"/><path d="M17 28h14l-3 9h-8z" fill="#f59e0b" stroke="#2e3436" stroke-width="2" stroke-linejoin="round"/></g><rect x="5" y="41" width="24" height="5" rx="2.5" fill="#ffeb3b" opacity=".8"/></svg></i><span>Vurgu</span></button>
+      <button class="pbtn tool" data-tool="text"><i class="chip"><svg viewBox="0 0 48 48"><rect x="6" y="6" width="36" height="36" rx="9" fill="#0aa6c8"/><path d="M15 16h18M24 16v19" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/></svg></i><span>Metin</span></button>
+      <button class="pbtn " id="btnUndo"><i class="chip">↶</i><span>Geri al</span></button>
+      <button class="pbtn " id="btnRedo"><i class="chip">↷</i><span>İleri al</span></button>
+    </div></div>
+    <div class="sec sec-colors">
+      <div id="colorGrp" class="cgrid"></div>
+      <div class="srow"><span>Boyut</span><span id="sizeVal">11</span></div>
+      <input id="sizeRange" type="range" min="1" max="40" value="11">
+    </div>
+    <div class="sec sec-actions"><div class="agrid">
+      <button class="pbtn" id="btnBoard"><span>Beyaz Tahta</span></button>
+      <button class="pbtn teal" id="btnBack"><span>Derse Dön</span></button>
+      <button class="pbtn" id="btnPenSettings"><span>Ayarlar ▾</span></button>
+      <button class="pbtn red" id="btnPenClose"><span>Kapat</span></button>
+    </div></div>
+  </div>
+  <div id="penSettings" hidden>
+    <div class="srow2"><span>Arayüz boyutu</span><input id="uiScale" type="range" min="70" max="170" value="120"><span id="uiScaleVal">120%</span></div>
+    <div class="lrow"><span>Yerleşim</span><button id="layH" class="pbtn"><span>Yatay</span></button><button id="layV" class="pbtn"><span>Dikey</span></button></div>
+    <div class="agrid"><button id="btnMinimize" class="pbtn"><span>Pencere Değiştir</span></button><button id="btnResetColors" class="pbtn"><span>Renkleri Sıfırla</span></button></div>
+    <button id="btnSave" class="pbtn wide"><span>Kopyayı PDF olarak kaydet</span></button>
+  </div>
+  <input id="customColor" type="color" class="cc">
+</div>
+
+<div id="settings" class="modal" hidden>
+  <div class="card">
+    <h2>Ayarlar</h2>
+    <div class="row">
+      <div class="lbl">Sayfa önizlemelerinin yeri</div>
+      <div class="seg" data-key="side"><button data-v="left">Solda</button><button data-v="right">Sağda</button><button data-v="off">Gizli</button></div>
+    </div>
+    <div class="row">
+      <div class="lbl">PDF'yi kaldığım sayfadan aç<small>Kapattığınız sayfa hatırlanır</small></div>
+      <div class="seg" data-key="resume"><button data-v="1">Açık</button><button data-v="0">Kapalı</button></div>
+    </div>
+    <div class="row">
+      <div class="lbl">Görüntü kalitesi<small>Yavaş tahtalarda "Hızlı" seçin</small></div>
+      <div class="seg" data-key="quality"><button data-v="fast">Hızlı</button><button data-v="balanced">Dengeli</button><button data-v="high">Yüksek</button></div>
+    </div>
+    <div class="actions"><button id="settingsClose" class="btn primary">Tamam</button></div>
+  </div>
+</div>
+<div id="toast"></div>
+<div id="busy" hidden>Yükleniyor…</div>
+
+<script src="vendor/pdf.min.js"></script>
+<script src="vendor/pdf-lib.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

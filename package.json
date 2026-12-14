@@ -1,0 +1,69 @@
+{
+  "name": "erciyes-pdf",
+  "productName": "Erciyes PDF",
+  "version": "1.0.0",
+  "description": "Erciyes PDF - Akıllı tahta uyumlu PDF okuyucu",
+  "main": "main.js",
+  "author": {
+    "name": "Erciyes",
+    "email": "erciyes-pdf@example.com"
+  },
+  "homepage": "https://example.com",
+  "license": "MIT",
+  "scripts": {
+    "postinstall": "node copy-vendor.js",
+    "start": "electron .",
+    "build:win": "electron-builder --win",
+    "build:linux": "electron-builder --linux"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8",
+    "pdf-lib": "1.17.1",
+    "pdfjs-dist": "3.11.174"
+  },
+  "build": {
+    "appId": "tr.erciyes.pdf",
+    "productName": "Erciyes PDF",
+    "icon": "build/icon.png",
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**/*",
+      "build/icon.png"
+    ],
+    "fileAssociations": [
+      {
+        "ext": "pdf",
+        "name": "PDF Belgesi",
+        "role": "Viewer",
+        "mimeType": "application/pdf"
+      }
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "zip"
+      ],
+      "artifactName": "Erciyes-PDF-Tasinabilir-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false,
+      "artifactName": "Erciyes-PDF-Kurulum-${version}.${ext}"
+    },
+    "linux": {
+      "target": [
+        "deb"
+      ],
+      "category": "Office;Viewer",
+      "executableName": "erciyes-pdf",
+      "synopsis": "Erciyes PDF - Akıllı tahta uyumlu PDF okuyucu",
+      "mimeTypes": [
+        "application/pdf"
+      ]
+    },
+    "copyright": "Erciyes PDF"
+  }
+}
